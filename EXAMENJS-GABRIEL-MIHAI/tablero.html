@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>MarioBrosJS</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 20px;
+      background-color: #f0f0f0;
+    }
+
+    #contenedorprincipal{
+      display: flex;
+      align-items: flex-start;
+      gap: 30px;
+    }
+
+    #contenedor-borde {
+      position: relative;
+      width: 800px;
+      height: 800px;
+    }
+
+    table {
+      border-collapse: collapse;
+    }
+
+    td {
+      width: 100px;
+      height: 100px;
+      padding: 0;
+      margin: 0;
+    }
+
+    .suelo {
+      background-image: url("suelo.webp");
+      background-size: 100px 100px;
+    }
+
+    .borde {
+      background-image: url("borde.PNG");
+      background-size: 100px 100px;
+    }
+
+    .puerta {
+      background-image: url("puerta.png");
+      background-size: 100px 100px;
+    }
+
+    #mario, #koopa {
+      width: 100px;
+      height: 100px;
+      position: absolute;
+      z-index: 10;
+      transition: top 0.2s, left 0.2s;
+    }
+
+    #controles {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    #lives {
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .controlbotones {
+      width: 60px;
+      height: 60px;
+      font-size: 24px;
+    }
+
+    .filascontrol {
+      display: flex;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div id="contenedorprincipal">
+    <div>
+      <div id="contenedor-borde">
+        <table border="0">
+          <tr><td class="borde"></td><td class="borde"></td><td class="borde"></td><td class="borde"></td><td class="borde"></td><td class="borde"></td><td class="borde"></td><td class="borde"></td></tr>
+          <tr><td class="borde"></td><td class="suelo"></td><td class="borde"></td><td class="suelo"></td><td class="suelo"></td><td class="suelo"></td><td class="suelo"></td><td class="borde"></td></tr>
+          <tr><td class="borde"></td><td class="suelo"></td><td class="borde"></td><td class="suelo"></td><td class="suelo"></td><td class="suelo"></td><td class="suelo"></td><td class="borde"></td></tr>
+          <tr><td class="borde"></td><td class="suelo"></td><td class="borde"></td><td class="suelo"></td><td class="suelo"></td><td class="suelo"></td><td class="suelo"></td><td class="borde"></td></tr>
+          <tr><td class="borde"></td><td class="suelo"></td><td class="suelo"></td><td class="suelo"></td><td class="suelo"></td><td class="suelo"></td><td class="suelo"></td><td class="borde"></td></tr>
+          <tr><td class="borde"></td><td class="suelo"></td><td class="suelo"></td><td class="suelo"></td><td class="borde"></td><td class="borde"></td><td class="suelo"></td><td class="borde"></td></tr>
+          <tr><td class="borde"></td><td class="suelo"></td><td class="suelo"></td><td class="suelo"></td><td class="suelo"></td><td class="suelo"></td><td class="suelo"></td><td class="borde"></td></tr>
+          <tr><td class="borde"></td><td class="borde"></td><td class="borde"></td><td class="puerta"></td><td class="borde"></td><td class="borde"></td><td class="borde"></td><td class="borde"></td></tr>
+        </table>
+        <img id="mario" src="mario.gif" alt="Mario">
+        <img id="koopa" src="bowser.gif" alt="Koopa">
+      </div>
+    </div>
+
+    <div id="controles">
+      <div id="vidasPrin">Vidas: <span id="vidasiniciales">3</span></div>
+      <button class="controlbotones" id="botonarriba">ARI</button>
+      <div class="filascontrol">
+        <button class="controlbotones" id="botonizq">IZQ</button>
+        <button class="controlbotones" id="botonbajo">BAJ</button>
+        <button class="controlbotones" id="botonder">DER</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var tamañocelda = 100;
+
+    var mario = document.getElementById("mario");
+    var koopa = document.getElementById("koopa");
+    var vidasTexto = document.getElementById("vidasiniciales");
+
+    var vidas = 3;
+    var juegoActivo = true;
+
+    var tablero = [
+      ['B','B','B','B','B','B','B','B'],
+      ['B','S','B','S','S','S','S','B'],
+      ['B','S','B','S','S','S','S','B'],
+      ['B','S','B','S','S','S','S','B'],
+      ['B','S','S','S','S','S','S','B'],
+      ['B','S','S','S','B','B','S','B'],
+      ['B','S','S','S','S','S','S','B'],
+      ['B','B','B','P','B','B','B','B']
+    ];
+
+    var marioFila = 1;
+    var marioCol = 6;
+    var koopaFila = 6;
+    var koopaCol = 1;
+    var puertaFila = 7;
+    var puertaCol = 3;
+
+    function moverPersonaje(elemento, fila, columna) {
+      elemento.style.left = (columna * tamañocelda) + "px";
+      elemento.style.top = (fila * tamañocelda) + "px";
+    }
+
+    function actualizarVidas() {
+      vidasTexto.textContent = vidas;
+    }
+
+    function reiniciarJuego() {
+      marioFila = 1; marioCol = 6;
+      koopaFila = 6; koopaCol = 1;
+      moverPersonaje(mario, marioFila, marioCol);
+      moverPersonaje(koopa, koopaFila, koopaCol);
+    }
+
+    function esMovimientoValido(fila, columna) {
+      return fila >= 0 && fila < 8 && columna >= 0 && columna < 8 && tablero[fila][columna] !== 'B';
+    }
+
+    function verificarEstado() {
+      if (marioFila === koopaFila && marioCol === koopaCol) {
+        vidas--;
+        actualizarVidas();
+        if (vidas <= 0) {
+          alert("Se termino el juego chaval");
+          juegoActivo = false;
+          clearInterval(intervalo);
+        } else {
+          alert("Que te ha cazado pistolillas");
+          reiniciarJuego();
+        }
+      }
+
+      if (marioFila === puertaFila && marioCol === puertaCol) {
+        alert("Pasaste la prueba,ahora te queda la de Java");
+        juegoActivo = false;
+        clearInterval(intervalo);
+      }
+    }
+
+    function moverKoopa() {
+      if (!juegoActivo) 
+      return;
+
+      if (koopaCol < marioCol && esMovimientoValido(koopaFila, koopaCol + 1)) 
+      koopaCol++;
+      else if (koopaCol > marioCol && esMovimientoValido(koopaFila, koopaCol - 1)) 
+      koopaCol--;
+      else if (koopaFila < marioFila && esMovimientoValido(koopaFila + 1, koopaCol)) 
+      koopaFila++;
+      else if (koopaFila > marioFila && esMovimientoValido(koopaFila - 1, koopaCol))
+     koopaFila--;
+
+      moverPersonaje(koopa, koopaFila, koopaCol);
+      verificarEstado();
+    }
+
+    function moverMario(filaCambio, colCambio) {
+      if (!juegoActivo) return;
+
+      var nuevaFila = marioFila + filaCambio;
+      var nuevaCol = marioCol + colCambio;
+
+      if (esMovimientoValido(nuevaFila, nuevaCol)) {
+        marioFila = nuevaFila;
+        marioCol = nuevaCol;
+        moverPersonaje(mario, marioFila, marioCol);
+        verificarEstado();
+      }
+    }
+
+    function moverArriba() { 
+        moverMario(-1, 0); 
+    }
+    function moverAbajo() { 
+        moverMario(1, 0); 
+    }
+    function moverIzquierda() {
+         moverMario(0, -1); 
+        }
+    function moverDerecha() { 
+        moverMario(0, 1); 
+    }
+
+    document.getElementById('botonarriba').onclick = moverArriba;
+    document.getElementById('botonbajo').onclick = moverAbajo;
+    document.getElementById('botonizq').onclick = moverIzquierda;
+    document.getElementById('botonder').onclick = moverDerecha;
+
+    moverPersonaje(mario, marioFila, marioCol);
+    moverPersonaje(koopa, koopaFila, koopaCol);
+    actualizarVidas();
+    var intervalo = setInterval(moverKoopa, 1000);
+
+
+  </script>
+</body>
+</html>

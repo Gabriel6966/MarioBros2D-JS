@@ -1,0 +1,43 @@
+td{
+    width:100px;
+    height: 100px;
+    
+}
+
+.suelo{
+    background-image: url("suelo.webp");
+    background-size: 100px 100px;
+}
+.borde{
+    background-image: url("borde.PNG");
+    background-size: 100px 100px;
+}
+.puerta{
+    background-image: url("puerta.png");
+    background-size: 100px 100px;
+    
+}
+#mario{
+    width: 100px;
+    height: 100px;
+    position: absolute;
+    left: 634px;
+    top:115px;
+    z-index: 10;
+}
+
+#koopa{
+    width: 100px;
+    height: 100px;
+    position: absolute;
+    left: 129px;
+    top:625px;
+    z-index: 10;
+}
+
+table{
+   
+    
+}
+
+
